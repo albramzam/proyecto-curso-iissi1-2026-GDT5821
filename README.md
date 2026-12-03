@@ -289,35 +289,67 @@ La cliente Lucía Navarro Prieto, del Club Ciclista Triana, tiene un encargo per
 
 ## 6. Matrices de trazabilidad
 
-Para acortar: E(Entidad), Asociaciones(A) y Restricciones(R)
+### 6.1. Matriz de trazabilidad: Requisitos vs. Clases del Modelo Conceptual
 
-| Requisito / Regla | E: Modelo | E: LibroGeometria | E: Cliente | E: Especialista | E: Encargo | E: ChecklistCalidad | E: Material | E: Proveedor | E: Envio | E: PedidoMaterial | E: Direccion | E: UbicacionAlmacen | E: Gerente | A: Modelo - LibroGeometria | A: Encargo - Especialista | A: Encargo - Cliente | A: Encargo - Modelo | A: Encargo - Checklist | A: Encargo - Envio | A: Encargo - Material (Consumo) | A: Pedido - Proveedor | A: Pedido - Material (Linea) | A: Especialista - Gerente | A: Material - Ubicacion | A: Envio - Direccion | A: Gerente - Pedido |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **RF-01** (Consulta Catálogo) | X | X | | | | | | | | | | | | X | | | | | | | | | | | | |
-| **RF-02** (Consulta/Gestión Especialistas) | | | | X | | | | | | | | | X | | | | | | | | | | X | | | |
-| **RF-03** (Ficha de Cliente) | | | X | | X | | | | | | X | | | | | X | | | | | | | | | | |
-| **RF-04** (Listado General Encargos) | | | X | X | X | | | | | | | | | | X | X | | | | | | | | | | |
-| **RF-05** (Consulta Encargos Cliente) | | | X | | X | | | | | | | | | | | X | | | | | | | | | | |
-| **RF-06** (Inventario Materiales) | | | | | | | X | | | | | X | | | | | | | | | | | | X | | |
-| **RF-07** (Consulta Proveedores) | | | | | | | | X | | X | X | | X | | | | | | | | X | X | | | | X |
-| **RF-08** (Informes Económicos) | | | | | X | | X | | | X | | | X | | | | | | | X | | X | | | | X |
-| **RF-09** (Seguimiento Envíos) | | | | | X | | | | X | | X | | | | | | | | X | | | | | | X | |
-| **RI-01** (Modelos y Bicicletas) | X | X | | | | | | | | | | | | X | | | | | | | | | | | | |
-| **RI-02** (Especialistas y Alta) | | | | X | | | | | | | | | X | | | | | | | | | | X | | | |
-| **RI-03** (Clientes y Biomecánica) | | | X | | X | | | | | | X | | | | | X | | | | | | | | | | |
-| **RI-04** (Órdenes de Fabricación) | | | X | X | X | X | | | | | | | | | X | X | X | X | | X | | | | | | |
-| **RI-05** (Inventario y Consumo) | | | | | | | X | | | X | | X | X | | | | | | | X | | X | | X | | X |
-| **RI-06** (Proveedores Homologados) | | | | | | | | X | | X | | | X | | | | | | | | X | X | | | | X |
-| **RI-07** (Facturación y Garantías) | | | | | X | | | | | | | | | | | | | | | | | | | | | |
-| **RI-08** (Envíos y Logística) | | | | | X | | | | X | | X | | | | | | | | X | | | | | | X | |
-| **RI-09** (Rentabilidad / Balance) | | | | | X | | X | | | X | | | X | | | | | | | X | | X | | | | X |
-| **RN-01** (Límite Carga Trabajo) | | | | X | X | | | | | | | | | | X | | | | | | | | | | | |
-| **RN-02** (Calidad/Certificación) | | | | | | | X | X | | X | | | | | | | | | | | X | X | | | | |
-| **RN-03** (Control Calidad) | | | | | X | X | | | | | | | | | | | | X | | | | | | | | |
-| **RN-04** (Garantía Estructural) | | | | | X | | | | X | | | | | | | | | | X | | | | | | | |
-| **RN-05** (Política Devoluciones) | X | | | | X | | | | | | | | | | | | X | | | | | | | | | |
-| **RN-06** (Libro Geometrías) | X | X | | | X | | | | | | | | | X | | | X | | | | | | | | | |
-| **RN-07** (Experiencia Especialistas) | | | | X | | | | | | | | | X | | | | | | | | | | X | | | |
+| Requisito | Usuario | Cliente | Especialista | Gerente | Direccion | Encargo | LineaEncargo | ChecklistCalidad | Modelo | LibroGeometria | Material | UbicacionAlmacen | Proveedor | PedidoMaterial | Envio |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **RI-01** | | | X | X | | | | | X | X | X | | | | |
+| **RI-02** | X | | X | X | | | | | | | | | | | |
+| **RI-03** | X | X | X | X | X | X | X | | | | | | | | |
+| **RI-04** | | X | X | X | | X | X | X | X | | X | | | | |
+| **RI-05** | | | | X | | | X | | | | X | X | X | X | |
+| **RI-06** | | | | X | X | | | | | | X | | X | X | |
+| **RI-07** | X | X | | X | | X | X | | X | | | | | | |
+| **RI-08** | X | X | | X | X | X | | | | | | | | | X |
+| **RI-09** | | | X | X | | X | X | | X | | X | | | X | |
+| **RF-01** | | X | | | | | | | X | X | | | | | |
+| **RF-02** | X | | X | X | | | | | | | | | | | |
+| **RF-03** | X | X | | X | X | X | X | | | | | | | | |
+| **RF-04** | | X | X | X | | X | X | | | | | | | | |
+| **RF-05** | | X | | | | X | X | | X | | | | | | |
+| **RF-06** | | | | X | | | | | | | X | X | X | | |
+| **RF-07** | | | | X | X | | | | | | | | X | X | |
+| **RF-08** | | | | X | | X | X | | | | X | | | X | |
+| **RF-09** | | X | | X | X | X | | | | | | | | | X |
+| **RN-01** | | | X | | | X | | | | | | | | | |
+| **RN-02** | | | | X | | | X | | | | X | | X | X | |
+| **RN-03** | | | | | | X | X | X | | | | | | | |
+| **RN-04** | | | | | | X | X | | | | | | | | |
+| **RN-05** | | | | | | X | X | | | | | | | | |
+| **RN-06** | | | | | | | X | | X | X | | | | | |
+| **RN-07** | X | | X | | | | | | | | | | | | |
+
+---
+
+### 6.2. Matriz de trazabilidad: Requisitos vs. Relaciones, Clases Asociativas y Restricciones
+
+| Requisito | Herencia Usuario | Usuario-Direccion | Proveedor-Direccion | Cliente-Encargo | Especialista-Encargo | Encargo-LineaEncargo | LineaEncargo-Modelo | Modelo-LibroGeometria | LineaEncargo-Checklist | ConsumoMaterial | Material-Ubicacion | LineaPedidoMaterial | Proveedor/Gerente-Pedido | Encargo/Dir-Envio | Restricciones del MC |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **RI-01** | | | | | | | | X | | | | | | | `{0..1 en LibroGeometria}` |
+| **RI-02** | X | | | | | | | | | | | | | | `{Usuario abstracta}`, `{RN-07}` |
+| **RI-03** | X | X | | X | | X | | | | | | | | | `{Usuario abstracta}`, `{XOR}` |
+| **RI-04** | | | | X | X | X | X | | X | X | | | | | `{Estados del encargo}`, `{Varias bicicletas por encargo}`, `{RN-01}`, `{RN-03}` |
+| **RI-05** | | | | | | | | | | X | X | X | X | | `{Reposición}`, `{RN-02a}`, `{RN-02b}` |
+| **RI-06** | | | X | | | | | | | | | X | X | | `{XOR}`, `{RN-02a}` |
+| **RI-07** | | | | X | | X | X | | | | | | | | `{RN-04}`, `{RN-05}` |
+| **RI-08** | | X | | X | | | | | | | | | | X | `{Envío por encargo}` |
+| **RI-09** | | | | | X | X | X | | | X | | X | | | `{Varias bicicletas por encargo}` |
+| **RF-01** | | | | | | | | X | | | | | | | `{0..1 en LibroGeometria}`, `{RN-06}` |
+| **RF-02** | X | | | | | | | | | | | | | | `{RN-07}` |
+| **RF-03** | X | X | | X | | X | | | | | | | | | |
+| **RF-04** | | | | X | X | X | | | | | | | | | `{Estados del encargo}`, `{RN-01}` |
+| **RF-05** | | | | X | | X | X | | | | | | | | `{Estados del encargo}` |
+| **RF-06** | | | | | | | | | | | X | X | X | | `{Reposición}`, `{RN-02a}`, `{RN-02b}` |
+| **RF-07** | | | X | | | | | | | | | | X | | `{RN-02a}` |
+| **RF-08** | | | | | | X | | | | X | | X | X | | |
+| **RF-09** | | X | | X | | | | | | | | | | X | `{Envío por encargo}` |
+| **RN-01** | | | | | X | | | | | | | | | | `{RN-01}` |
+| **RN-02** | | | | | | | | | | X | | X | X | | `{RN-02a}`, `{RN-02b}` |
+| **RN-03** | | | | | | X | | | X | | | | | | `{RN-03}`, `{Estados del encargo}` |
+| **RN-04** | | | | | | X | | | | | | | | | `{RN-04}` |
+| **RN-05** | | | | | | X | | | | | | | | | `{RN-05}` |
+| **RN-06** | | | | | | | X | X | | | | | | | `{RN-06}`, `{0..1 en LibroGeometria}` |
+| **RN-07** | X | | | | | | | | | | | | | | `{RN-07}` |
 
 ## 7. Modelo relacional en 3FN
 
