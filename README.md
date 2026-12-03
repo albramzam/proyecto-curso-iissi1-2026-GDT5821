@@ -381,7 +381,7 @@ A partir del modelo conceptual UML y aplicando las reglas de transformación al 
   - FK(usuarioId) / Usuarios *(opcional)*
   - FK(proveedorId) / Proveedores *(opcional)*
   - AK(proveedorId)
-  - *Nota:* Se cumple la restricción `{XOR}`, por lo que exactamente una de las dos claves ajenas (`usuarioId` o `proveedorId`) debe ser distinta de `NULL`.
+
 
 - **LibrosGeometria**(libroGeometriaId, codigoPlantilla, stackMm, reachMm, anguloDireccion, anguloTuboSillin, longitudVainasMm, activo)
   - PK(libroGeometriaId)
@@ -442,16 +442,6 @@ A partir del modelo conceptual UML y aplicando las reglas de transformación al 
   - AK(pedidoMaterialId, materialId)
 
 ---
-
-### Decisiones de diseño y comprobación de 3FN
-
-- **Tratamiento de atributos derivados:** Los atributos derivados del modelo conceptual (`/presupuestoTotal` en `Encargo`, `/fechaCaducidadGarantia` en `LineaEncargo` y `/costeTotal` en `PedidoMaterial`) no se materializan como columnas base en el esquema relacional para evitar redundancias y anomalías de actualización. Se calcularán dinámicamente mediante vistas y funciones SQL en MariaDB.
-- **Asociaciones 1:1 opcionales (`0..1`):** En las relaciones `Encargo`–`Envio` y `LineaEncargo`–`ChecklistCalidad`, la clave ajena se coloca en el lado opcional (`Envios` y `ChecklistsCalidad`) marcada además como clave alternativa (`AK`), evitando almacenar valores nulos en `Encargos` y `LineasEncargo`.
-- **Asociación `{XOR}` en `Direcciones`:** Colocar `usuarioId` y `proveedorId` (como `AK` para limitar a una dirección por proveedor) en `Direcciones` permite garantizar la exclusión mutua directamente mediante una restricción `CHECK` en la propia tabla.
-- **Verificación de 3FN:**
-  - **1FN:** Todos los atributos toman un único valor atómico de su dominio y no existen grupos repetidos (las varias bicicletas de un pedido se separan en `LineasEncargo`, y las múltiples direcciones de un usuario en `Direcciones`).
-  - **2FN:** Todas las relaciones utilizan una clave primaria simple (identificador sustituto) y, en aquellas con claves alternativas compuestas (`ConsumosMaterial`, `LineasPedidoMaterial`, `UbicacionesAlmacen`), los atributos no primos dependen completamente de toda la clave.
-  - **3FN:** Ningún atributo no primo depende transitivamente de una clave candidata, ya que cada tabla modela exclusivamente una entidad o relación del dominio conceptual.
 
 ### 7.1. Justificación de la estrategia de transformación de jerarquías
 
