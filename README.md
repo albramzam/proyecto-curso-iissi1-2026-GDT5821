@@ -353,7 +353,113 @@ La cliente Lucía Navarro Prieto, del Club Ciclista Triana, tiene un encargo per
 
 ## 7. Modelo relacional en 3FN
 
-- Relaciones obtenidas al aplicar la transformación del modelo conceptual.
+A partir del modelo conceptual UML y aplicando las reglas de transformación al modelo relacional, se obtienen las siguientes relaciones normalizadas en Tercera Forma Normal (3FN):
+
+- **Usuarios**(usuarioId, nombreCompleto, dni, email, contrasena, telefono)
+  - PK(usuarioId)
+  - AK(dni)
+  - AK(email)
+
+- **Clientes**(usuarioId, clubOFederacion, preferenciaMaterial)
+  - PK(usuarioId)
+  - FK(usuarioId) / Usuarios
+
+- **Especialistas**(usuarioId, especialidad, anosExperiencia, biografia)
+  - PK(usuarioId)
+  - FK(usuarioId) / Usuarios
+
+- **Gerentes**(usuarioId)
+  - PK(usuarioId)
+  - FK(usuarioId) / Usuarios
+
+- **Proveedores**(proveedorId, nombreEmpresa, cif, telefono, email, plazoEntregaMedio, costeMinimoPedido, esHomologado)
+  - PK(proveedorId)
+  - AK(cif)
+
+- **Direcciones**(direccionId, usuarioId, proveedorId, calle, numero, ciudad, codigoPostal, provincia)
+  - PK(direccionId)
+  - FK(usuarioId) / Usuarios *(opcional)*
+  - FK(proveedorId) / Proveedores *(opcional)*
+  - AK(proveedorId)
+  - *Nota:* Se cumple la restricción `{XOR}`, por lo que exactamente una de las dos claves ajenas (`usuarioId` o `proveedorId`) debe ser distinta de `NULL`.
+
+- **LibrosGeometria**(libroGeometriaId, codigoPlantilla, stackMm, reachMm, anguloDireccion, anguloTuboSillin, longitudVainasMm, activo)
+  - PK(libroGeometriaId)
+  - AK(codigoPlantilla)
+
+- **Modelos**(modeloId, libroGeometriaId, nombreComercial, disciplina, tecnicaUnion, precioBase, stockDisponible, tiempoFabricacionDias, descripcion)
+  - PK(modeloId)
+  - FK(libroGeometriaId) / LibrosGeometria *(opcional)*
+  - AK(nombreComercial)
+
+- **Encargos**(encargoId, clienteId, especialistaId, fechaEncargo, fechaEntregaEstimada, fechaEntregaReal, fechaFactura, estado)
+  - PK(encargoId)
+  - FK(clienteId) / Clientes(usuarioId)
+  - FK(especialistaId) / Especialistas(usuarioId)
+
+- **LineasEncargo**(lineaEncargoId, encargoId, modeloId, precioAcordado, numeroSerieBastidor, esPersonalizado, cotasAjustadas, controlCalidadSuperado)
+  - PK(lineaEncargoId)
+  - FK(encargoId) / Encargos
+  - FK(modeloId) / Modelos
+  - AK(numeroSerieBastidor)
+
+- **ChecklistsCalidad**(checklistCalidadId, lineaEncargoId, alineacionLaserMm, paresAprieteValidados, sinDefectosSuperficiales, fechaInspeccion)
+  - PK(checklistCalidadId)
+  - FK(lineaEncargoId) / LineasEncargo
+  - AK(lineaEncargoId)
+
+- **Envios**(envioId, encargoId, direccionId, numeroSeguimiento, empresaTransporte, costeEnvio, metodoEnvio, estadoEnvio, fechaEstimadaEntrega)
+  - PK(envioId)
+  - FK(encargoId) / Encargos
+  - FK(direccionId) / Direcciones
+  - AK(encargoId)
+  - AK(numeroSeguimiento)
+
+- **UbicacionesAlmacen**(ubicacionAlmacenId, pasillo, estanteria, gaveta)
+  - PK(ubicacionAlmacenId)
+  - AK(pasillo, estanteria, gaveta)
+
+- **Materiales**(materialId, ubicacionAlmacenId, nombre, especificacionTecnica, stockActual, stockMinimo, costeUnidad, certificadoCalidad, esCritico, certificadoConforme)
+  - PK(materialId)
+  - FK(ubicacionAlmacenId) / UbicacionesAlmacen
+  - AK(nombre)
+
+- **ConsumosMaterial**(consumoMaterialId, lineaEncargoId, materialId, unidadesConsumidas)
+  - PK(consumoMaterialId)
+  - FK(lineaEncargoId) / LineasEncargo
+  - FK(materialId) / Materiales
+  - AK(lineaEncargoId, materialId)
+
+- **PedidosMaterial**(pedidoMaterialId, gerenteId, proveedorId, fechaPedido, fechaRecepcion)
+  - PK(pedidoMaterialId)
+  - FK(gerenteId) / Gerentes(usuarioId)
+  - FK(proveedorId) / Proveedores
+
+- **LineasPedidoMaterial**(lineaPedidoMaterialId, pedidoMaterialId, materialId, cantidad, precioCompraUnitario)
+  - PK(lineaPedidoMaterialId)
+  - FK(pedidoMaterialId) / PedidosMaterial
+  - FK(materialId) / Materiales
+  - AK(pedidoMaterialId, materialId)
+
+---
+
+### Decisiones de diseño y comprobación de 3FN
+
+- **Tratamiento de atributos derivados:** Los atributos derivados del modelo conceptual (`/presupuestoTotal` en `Encargo`, `/fechaCaducidadGarantia` en `LineaEncargo` y `/costeTotal` en `PedidoMaterial`) no se materializan como columnas base en el esquema relacional para evitar redundancias y anomalías de actualización. Se calcularán dinámicamente mediante vistas y funciones SQL en MariaDB.
+- **Asociaciones 1:1 opcionales (`0..1`):** En las relaciones `Encargo`–`Envio` y `LineaEncargo`–`ChecklistCalidad`, la clave ajena se coloca en el lado opcional (`Envios` y `ChecklistsCalidad`) marcada además como clave alternativa (`AK`), evitando almacenar valores nulos en `Encargos` y `LineasEncargo`.
+- **Asociación `{XOR}` en `Direcciones`:** Colocar `usuarioId` y `proveedorId` (como `AK` para limitar a una dirección por proveedor) en `Direcciones` permite garantizar la exclusión mutua directamente mediante una restricción `CHECK` en la propia tabla.
+- **Verificación de 3FN:**
+  - **1FN:** Todos los atributos toman un único valor atómico de su dominio y no existen grupos repetidos (las varias bicicletas de un pedido se separan en `LineasEncargo`, y las múltiples direcciones de un usuario en `Direcciones`).
+  - **2FN:** Todas las relaciones utilizan una clave primaria simple (identificador sustituto) y, en aquellas con claves alternativas compuestas (`ConsumosMaterial`, `LineasPedidoMaterial`, `UbicacionesAlmacen`), los atributos no primos dependen completamente de toda la clave.
+  - **3FN:** Ningún atributo no primo depende transitivamente de una clave candidata, ya que cada tabla modela exclusivamente una entidad o relación del dominio conceptual.
+
+### 7.1. Justificación de la estrategia de transformación de jerarquías
+
+En el modelo conceptual existe una única jerarquía de generalización/especialización `{completa, disjunta}` formada por la superclase abstracta `Usuario` y sus subclases `Cliente`, `Especialista` y `Gerente`. De las tres estrategias posibles, se ha seleccionado **una relación para cada clase de la jerarquía** (`Usuarios`, `Clientes`, `Especialistas` y `Gerentes`) por los siguientes motivos:
+
+1. **Descarte de "una única relación para toda la jerarquía":** Agrupar todas las subclases en `Usuarios` generaría una tabla dispersa con numerosos valores `NULL` (atributos de cliente nulos en especialistas y gerentes, y viceversa). Además, se perdería la integridad referencial directa en `Encargos` y `PedidosMaterial`, obligando a comprobar mediante *triggers* que un `clienteId` sea realmente un cliente, un `especialistaId` un especialista y un `gerenteId` un gerente.
+2. **Descarte de "una relación para cada subclase concreta":** Eliminar la tabla `Usuarios` impediría mantener una clave ajena única `usuarioId` desde `Direcciones` hacia los usuarios, además de dificultar el control global de unicidad de `dni` y `email` entre los distintos roles.
+3. **Ventajas de la estrategia elegida ("una relación por cada clase"):** Centraliza los datos comunes y las claves alternativas (`dni`, `email`) en `Usuarios`, evita valores nulos innecesarios, permite que `Direcciones` apunte limpiamente a `Usuarios`, y garantiza a nivel de clave ajena que `Encargos` solo referencie a `Clientes` y `Especialistas`, y `PedidosMaterial` solo a `Gerentes`.
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
