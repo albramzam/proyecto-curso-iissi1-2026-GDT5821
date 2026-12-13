@@ -5,7 +5,7 @@
 1. Talavera Cano, Jesús Enrique
 2. Ramos Zamora, Alberto
 3. Domínguez Freire, Jose Luis
-4. Thomas Abello, Arve
+
 
 ---
 
@@ -445,15 +445,11 @@ A partir del modelo conceptual UML y aplicando las reglas de transformación al 
 
 ### 7.1. Justificación de la estrategia de transformación de jerarquías
 
-En el modelo conceptual existe una única jerarquía de generalización/especialización `{completa, disjunta}` formada por la superclase abstracta `Usuario` y sus subclases `Cliente`, `Especialista` y `Gerente`. De las tres estrategias posibles, se ha seleccionado **una relación para cada clase de la jerarquía** (`Usuarios`, `Clientes`, `Especialistas` y `Gerentes`) por los siguientes motivos:
+En el modelo conceptual existe una única jerarquía de generalización/especialización "{completa, disjunta}" formada por la superclase abstracta "Usuario" y sus subclases "Cliente", "Especialista" y "Gerente". De las tres estrategias posibles, se ha seleccionado **una relación para cada clase de la jerarquía** ("Usuarios", "Clientes", "Especialistas" y "Gerentes") por los siguientes motivos:
 
-1. **Descarte de "una única relación para toda la jerarquía":** Agrupar todas las subclases en `Usuarios` generaría una tabla dispersa con numerosos valores `NULL` (atributos de cliente nulos en especialistas y gerentes, y viceversa). Además, se perdería la integridad referencial directa en `Encargos` y `PedidosMaterial`, obligando a comprobar mediante *triggers* que un `clienteId` sea realmente un cliente, un `especialistaId` un especialista y un `gerenteId` un gerente.
-2. **Descarte de "una relación para cada subclase concreta":** Eliminar la tabla `Usuarios` impediría mantener una clave ajena única `usuarioId` desde `Direcciones` hacia los usuarios, además de dificultar el control global de unicidad de `dni` y `email` entre los distintos roles.
-3. **Ventajas de la estrategia elegida ("una relación por cada clase"):** Centraliza los datos comunes y las claves alternativas (`dni`, `email`) en `Usuarios`, evita valores nulos innecesarios, permite que `Direcciones` apunte limpiamente a `Usuarios`, y garantiza a nivel de clave ajena que `Encargos` solo referencie a `Clientes` y `Especialistas`, y `PedidosMaterial` solo a `Gerentes`.
-
-### 7.1.  Justificación de la estrategia de transformación de jerarquías
-
-- si se identificaron jerarquías en el MC.
+1. **Descarte de "una única relación para toda la jerarquía":** Agrupar todas las subclases en "Usuarios" generaría una tabla dispersa con numerosos valores "NULL" (atributos de cliente nulos en especialistas y gerentes, y viceversa). Además, se perdería la integridad referencial directa en "Encargos" y "PedidosMaterial", obligando a comprobar mediante *triggers* que un "clienteId" sea realmente un cliente, un "especialistaId" un especialista y un "gerenteId" un gerente.
+2. **Descarte de "una relación para cada subclase concreta":** Eliminar la tabla "Usuarios" impediría mantener una clave ajena única "usuarioId" desde "Direcciones" hacia los usuarios, además de dificultar el control global de unicidad de "dni" y "email" entre los distintos roles.
+3. **Ventajas de la estrategia elegida ("una relación por cada clase"):** Centraliza los datos comunes y las claves alternativas ("dni", "email") en "Usuarios", evita valores nulos innecesarios, permite que "Direcciones" apunte limpiamente a "Usuarios", y garantiza a nivel de clave ajena que "Encargos" solo referencie a "Clientes" y "Especialistas", y "PedidosMaterias" solo a "Gerentes".
 
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
