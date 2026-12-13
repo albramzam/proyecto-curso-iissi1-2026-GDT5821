@@ -1,15 +1,8 @@
--- =====================================================
--- 2. FUNCIONES, PROCEDIMIENTOS Y VISTAS (VeloForge)
--- =====================================================
 
+
+-- Atributo derivado /presupuestoTotal de Encargo
 DELIMITER //
 
--- -----------------------------------------------------
--- FUNCIONES
--- -----------------------------------------------------
-
--- Atributo derivado /presupuestoTotal de Encargo
--- Atributo derivado /presupuestoTotal de Encargo
 CREATE OR REPLACE FUNCTION fPresupuestoTotalEncargo(p_encargoId INT)
 RETURNS DECIMAL(10, 2)
 BEGIN
@@ -28,7 +21,11 @@ BEGIN
     RETURN v_total;
 END //
 
+DELIMITER ;
+
 -- Atributo derivado /fechaCaducidadGarantia de LineaEncargo (RN-04: fechaFactura + 3 años)
+DELIMITER //
+
 CREATE OR REPLACE FUNCTION fFechaCaducidadGarantia(p_lineaEncargoId INT)
 RETURNS DATE
 BEGIN
@@ -40,7 +37,11 @@ BEGIN
     );
 END //
 
+DELIMITER ;
+
 -- Atributo derivado /costeTotal de PedidoMaterial
+DELIMITER //
+
 CREATE OR REPLACE FUNCTION fCosteTotalPedido(p_pedidoMaterialId INT)
 RETURNS DECIMAL(10, 2)
 BEGIN
@@ -59,8 +60,12 @@ BEGIN
     RETURN v_total;
 END //
 
+DELIMITER ;
+
 -- RN-05: Comprueba si una bicicleta (LineaEncargo) admite devolución
 -- (no personalizada y dentro de los 14 días naturales tras fechaEntregaReal)
+DELIMITER //
+
 CREATE OR REPLACE FUNCTION fAdmiteDevolucion(p_lineaEncargoId INT, p_fechaSolicitud DATE)
 RETURNS BOOLEAN
 BEGIN
@@ -83,7 +88,11 @@ BEGIN
     END IF;
 END //
 
+DELIMITER ;
+
 -- Coste total de los materiales consumidos en todas las líneas de un encargo (RI-09)
+DELIMITER //
+
 CREATE OR REPLACE FUNCTION fCosteMaterialesEncargo(p_encargoId INT)
 RETURNS DECIMAL(10, 2)
 BEGIN
@@ -104,18 +113,26 @@ BEGIN
     RETURN v_total;
 END //
 
+DELIMITER ;
+
 -- Beneficio neto de un encargo: presupuesto total menos coste de materiales consumidos
+DELIMITER //
+
 CREATE OR REPLACE FUNCTION fBeneficioEncargo(p_encargoId INT)
 RETURNS DECIMAL(10, 2)
 BEGIN
     RETURN fPresupuestoTotalEncargo(p_encargoId) - fCosteMaterialesEncargo(p_encargoId);
 END //
 
+DELIMITER ;
+
 -- -----------------------------------------------------
 -- PROCEDIMIENTOS ALMACENADOS
 -- -----------------------------------------------------
 
 -- Alta completa de un Cliente (Usuarios + Clientes + Direcciones)
+DELIMITER //
+
 CREATE OR REPLACE PROCEDURE alta_cliente(
     p_nombreCompleto VARCHAR(255),
     p_dni VARCHAR(15),
@@ -155,7 +172,11 @@ BEGIN
     COMMIT;
 END //
 
+DELIMITER ;
+
 -- Alta completa de un Especialista (Usuarios + Especialistas + Direcciones)
+DELIMITER //
+
 CREATE OR REPLACE PROCEDURE alta_especialista(
     p_nombreCompleto VARCHAR(255),
     p_dni VARCHAR(15),
@@ -196,7 +217,11 @@ BEGIN
     COMMIT;
 END //
 
+DELIMITER ;
+
 -- Alta completa de un Proveedor (Proveedores + Direcciones)
+DELIMITER //
+
 CREATE OR REPLACE PROCEDURE alta_proveedor(
     p_nombreEmpresa VARCHAR(255),
     p_cif VARCHAR(15),
@@ -233,7 +258,11 @@ BEGIN
     COMMIT;
 END //
 
+DELIMITER ;
+
 -- Registrar consumo de material en una línea de encargo y descontar del stock actual
+DELIMITER //
+
 CREATE OR REPLACE PROCEDURE registrar_consumo_material(
     p_lineaEncargoId INT,
     p_materialId INT,
@@ -258,7 +287,11 @@ BEGIN
     COMMIT;
 END //
 
+DELIMITER ;
+
 -- Marcar un pedido de material como recibido y sumar las cantidades al stock del almacén
+DELIMITER //
+
 CREATE OR REPLACE PROCEDURE recibir_pedido_material(
     p_pedidoMaterialId INT,
     p_fechaRecepcion DATE
@@ -288,7 +321,11 @@ BEGIN
     COMMIT;
 END //
 
+DELIMITER ;
+
 -- Alta de un nuevo envío para un encargo
+DELIMITER //
+
 CREATE OR REPLACE PROCEDURE alta_nuevo_envio(
     p_encargoId INT,
     p_direccionId INT,
