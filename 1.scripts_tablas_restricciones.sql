@@ -73,13 +73,16 @@ CREATE TABLE Direcciones (
     provincia VARCHAR(100) NOT NULL,
     usuarioId INT,
     proveedorId INT UNIQUE,
+
     FOREIGN KEY (usuarioId) REFERENCES Usuarios(id)
         ON DELETE CASCADE
-        ON UPDATE CASCADE,
+        ON UPDATE RESTRICT,
+
     FOREIGN KEY (proveedorId) REFERENCES Proveedores(id)
         ON DELETE CASCADE
-        ON UPDATE CASCADE,
-    -- Restricción {XOR}: pertenece a un Usuario o a un Proveedor, nunca a ambos
+        ON UPDATE RESTRICT,
+
+    -- Restricción XOR
     CHECK (
         (usuarioId IS NOT NULL AND proveedorId IS NULL) OR
         (usuarioId IS NULL AND proveedorId IS NOT NULL)

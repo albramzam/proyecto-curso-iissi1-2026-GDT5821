@@ -33,7 +33,7 @@ CREATE OR REPLACE FUNCTION fFechaCaducidadGarantia(p_lineaEncargoId INT)
 RETURNS DATE
 BEGIN
     RETURN (
-        SELECT DATE_ADD(e.fechaFactura, INTERVAL 3 YEAR)
+        SELECT e.fechaFactura + INTERVAL 3 YEAR
         FROM Encargos e
         JOIN LineasEncargo l ON e.id = l.encargoId
         WHERE l.id = p_lineaEncargoId
