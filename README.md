@@ -456,4 +456,21 @@ En el modelo conceptual existe una única jerarquía de generalización/especial
 
 ## Referencias
 
+## Referencias
+
+### Dominio ciclista, geometría y fabricación de cuadros
+* **ISO 4210 (Serie completa).** *Cycles — Safety requirements for bicycles*. Organización Internacional de Normalización (ISO). Referencia técnica para los requisitos de seguridad estructural, resistencia de bastidores y control de calidad (RN-02 y RN-03). Disponible en: [https://www.iso.org](https://www.iso.org)
+* **Paterek, T. (2004).** *The Paterek Manual for Bicycle Framebuilders* (3.ª ed.). Referencia técnica sobre diseño de geometrías de cuadro (*stack*, *reach*, ángulos de dirección y tubo de sillín), elección de tuberías y técnicas de unión como la soldadura TIG.
+* **Brown, S.** *Sheldon Brown's Bicycle Glossary*. Glosario técnico de referencia sobre terminología ciclista, componentes, bastidores y geometría de bicicletas. Disponible en: [https://www.sheldonbrown.com/glossary.html](https://www.sheldonbrown.com/glossary.html)
+* **Park Tool.** *Repair Help & Torque Specifications*. Guías técnicas de montaje, alineación de cuadros y validación de pares de apriete en componentes críticos. Disponible en: [https://www.parktool.com/en-int/blog/repair-help](https://www.parktool.com/en-int/blog/repair-help)
+* **Unión Ciclista Internacional (UCI).** *Reglamentos Técnicos de Equipamiento y Disciplinas* (Carretera, Pista, MTB y Gravel). Disponible en: [https://www.uci.org](https://www.uci.org)
+
+### Normativa legal y reglas de negocio
+* **Real Decreto Legislativo 1/2007, de 16 de noviembre**, por el que se aprueba el texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios (y su modificación mediante el **Real Decreto-ley 7/2021**). Base legal para la garantía estructural de 3 años (RN-04) y el derecho de desistimiento de 14 días naturales con exclusión de productos personalizados bajo especificaciones del cliente (RN-05). Disponible en: [https://www.boe.es](https://www.boe.es)
+
+### Modelado y bases de datos
+* **MariaDB Foundation.** *MariaDB Knowledge Base — SQL Statements, Triggers, Stored Procedures and Functions*. Documentación oficial del SGBD empleado en la implementación del proyecto. Disponible en: [https://mariadb.com/kb/en/](https://mariadb.com/kb/en/)
+* **Elmasri, R., & Navathe, S. B.** *Fundamentos de Sistemas de Bases de Datos*. Pearson Educación. Referencia teórica para el diseño conceptual, paso al modelo relacional, transformación de jerarquías y normalización (3FN).
+* **Object Management Group (OMG).** *Unified Modeling Language (UML) Specification*. Estándar empleado para el modelado conceptual de clases, asociaciones y restricciones (`{XOR}`). Disponible en: [https://www.omg.org/spec/UML/](https://www.omg.org/spec/UML/)
+
 
