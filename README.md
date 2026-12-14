@@ -452,27 +452,6 @@ En el modelo conceptual existe una única jerarquía de generalización/especial
 3. **Ventajas de la estrategia elegida ("una relación por cada clase"):** Centraliza los datos comunes y las claves alternativas ("dni", "email") en "Usuarios", evita valores nulos innecesarios, permite que "Direcciones" apunte limpiamente a "Usuarios", y garantiza a nivel de clave ajena que "Encargos" solo referencie a "Clientes" y "Especialistas", y "PedidosMaterias" solo a "Gerentes".
 
 
-### 8. Matriz de trazabilidad MC/SQL (opcional):
-
-- Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
-- Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
-
-|       | EntidadX   | AsociaciónX  | RestricciónX  | Entidad2 ...   | 
-|:-------|:-------|:-------|:-------|:-------|
-| TABLA-1 |        |        |        |        |
-| TABLA-2 |        |        |        |        |
-| TABLA-3 |        |        |        |        |
-| TABLA-4 |        |        |        |        |
-| TRIG-1 |        |        |        |        |
-| TRIG-2 | X      | X      |        | X      |
-| TRIG-3 |        | X      |        | X      |
-| TRIG-4 |        |        | X      |        |
-| CONST-1 |        |        |        |        |
-| CONST-2 | X      | X      |        | X      |
-| CONST-3 |        | X      |        | X      |
-| CONST-4 |        |        | X      |        |
-
-Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
 -- fin entregable 3 --
 
 ## Referencias

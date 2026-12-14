@@ -126,9 +126,9 @@ END //
 
 DELIMITER ;
 
--- -----------------------------------------------------
+
 -- PROCEDIMIENTOS ALMACENADOS
--- -----------------------------------------------------
+
 
 -- Alta completa de un Cliente (Usuarios + Clientes + Direcciones)
 DELIMITER //
@@ -358,9 +358,9 @@ END //
 
 DELIMITER ;
 
--- -----------------------------------------------------
+
 -- VISTAS
--- -----------------------------------------------------
+
 
 -- Resumen económico y operativo de cada encargo
 CREATE OR REPLACE VIEW vResumenEncargos AS
