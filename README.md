@@ -60,9 +60,9 @@ La gestión artesanal del taller requiere coordinar el abastecimiento de materia
 
 ### 3.2. Usuarios del sistema
 
-- **Dueño**: Responsable estratégico y financiero del taller; supervisa márgenes de rentabilidad, aprueba contrataciones e inversiones.
+- **Dueño**: Responsable estratégico y financiero del taller; supervisa márgenes de rentabilidad, aprueba contrataciones e inversiones. En nuestro sistema es el gerente.
 - **Cliente (Ciclistas, Clubes deportivos)**: Usuario que consulta el catálogo, formaliza encargos (estándar o a medida) y realiza el seguimiento online de su fabricación.
-- **Especialista (Constructor / Montador)**: Artesano del taller responsable de cortar, soldar, laminar o ensamblar los componentes. Consulta las cotas técnicas y actualiza el avance de los trabajos.
+- **Especialista**: Artesano del taller responsable de cortar, soldar, laminar o ensamblar los componentes. Consulta las cotas técnicas y actualiza el avance de los trabajos.
 - **Gerente**: Encargado de coordinar el taller, gestionar el inventario, tramitar compras a proveedores, emitir facturas y supervisar el cumplimiento de plazos y calidades.
 - **Proveedor**: Empresa suministradora de tubería técnica, componentes mecánicos y consumibles homologados.
 - **Administrador Web**: Encargado del soporte técnico, mantenimiento de la plataforma y actualización de contenidos del catálogo.
