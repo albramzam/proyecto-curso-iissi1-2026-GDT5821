@@ -117,10 +117,7 @@ SELECT
     m.esCritico,
     m.certificadoCalidad,
     m.certificadoConforme,
-    CASE
-        WHEN m.stockActual < m.stockMinimo THEN 'Reponer'
-        ELSE 'OK'
-    END AS alertaReposicion
+    (m.stockActual < m.stockMinimo) AS alertaReposicion
 FROM Materiales m
 JOIN UbicacionesAlmacen u ON m.ubicacionAlmacenId = u.id
 ORDER BY m.esCritico DESC, m.stockActual ASC;
